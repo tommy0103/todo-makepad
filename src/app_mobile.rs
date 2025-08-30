@@ -1,10 +1,12 @@
 use makepad_widgets::*;
 
 live_design!{
-    import todo_makepad::todo_list::TodoList;
-    import makepad_draw::shader::std::*;
-    import makepad_widgets::base::*;
-    import makepad_widgets::theme_desktop_dark::*;
+    use crate::todo_list::TodoList;
+    use link::shaders::*;
+    use link::widgets::*;
+    use link::theme::*;
+    // use makepad_widgets::base::*;
+    // use makepad_widgets::theme_desktop_dark::*;
 
     TITLE_TEXT = {
         font_size: (20),
@@ -43,7 +45,7 @@ live_design!{
         }
     }
 
-    AppMobile = <View> {
+    pub AppMobile = <View> {
         show_bg: true,
         flow: Down,
         spacing: 50,

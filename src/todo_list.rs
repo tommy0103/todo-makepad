@@ -2,10 +2,12 @@ use makepad_widgets::*;
 use crate::todo_item::TodoItem;
 
 live_design!{
-    import makepad_widgets::base::*;
-    import makepad_widgets::theme_desktop_dark::*;
+    use link::widgets::*;
+    use link::theme::*;
+    // use makepad_widgets::base::*;
+    // use makepad_widgets::theme_desktop_dark::*;
 
-    TodoList = {{TodoList}} {
+    pub TodoList = {{TodoList}} {
         flow: Down,
         spacing: 10,
         width: Fill,
@@ -86,12 +88,13 @@ impl Widget for TodoList {
 
         for (_id, value) in self.todos.iter().enumerate() {
             let widget_id = LiveId(value.id).into();
-            let current_checkbox = self.items.get_or_insert(cx, widget_id, | cx | {
+            let current_checkbox: &mut CheckBoxRef = self.items.get_or_insert(cx, widget_id, | cx | {
                 let widget_ref = WidgetRef::new_from_ptr(cx, self.checkbox);
                 widget_ref.as_check_box()
             });
             current_checkbox.set_text(&value.text);
-            current_checkbox.set_selected(cx, value.done);
+            current_checkbox.set_active(cx, value.done);
+            // current_checkbox.set_selected(cx, value.done);
             let _ = current_checkbox.draw_all(cx, scope);
         }
 

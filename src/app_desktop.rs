@@ -1,14 +1,18 @@
 use makepad_widgets::*;
 
 live_design!{
-    import todo_makepad::todo_list::TodoList;
-    import makepad_draw::shader::std::*;
-    import makepad_widgets::base::*;
-    import makepad_widgets::theme_desktop_dark::*;
+    use crate::todo_list::TodoList;
+    use link::shaders::*;
+    use link::widgets::*;
+    use link::theme::*;
+    // use makepad_widgets::base::*;
+    // use makepad_widgets::theme_desktop_dark::*;
+
+    IMGVIEWER_FONT_REGULAR = dep("crate://makepad-widgets/resources/IBMPlexSans-Text.ttf");
 
     TITLE_TEXT = {
-        font_size: (40),
-        font: {path: dep("crate://self/resources/IBMPlexSans-SemiBold.ttf")}
+        font: {path: (IMGVIEWER_FONT_REGULAR)}
+        font_size: 40.,
     }
 
     TodoPrompt = <View> {
@@ -38,7 +42,7 @@ live_design!{
         }
     }
 
-    AppDesktop = <View> {
+    pub AppDesktop = <View> {
         show_bg: true,
         flow: Down,
         spacing: 60,

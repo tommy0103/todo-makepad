@@ -13,10 +13,12 @@ use crate::todo_item::TodoItem;
 // as a code editor) can notify the Makepad runtime that a DSL code block has been changed, allowing
 // the runtime to automatically update the affected widgets.
 live_design!{
-    import makepad_widgets::base::*;
-    import makepad_widgets::theme_desktop_dark::*;
-    import todo_makepad::app_desktop::AppDesktop
-    import todo_makepad::app_mobile::AppMobile 
+    use link::widgets::*;
+    use link::theme::*;
+    // use makepad_widgets::base::*;
+    // use makepad_widgets::theme_desktop_dark::*;
+    use crate::app_desktop::AppDesktop;
+    use crate::app_mobile::AppMobile;
 
     // The `{{App}}` syntax is used to inherit a DSL object from a Rust struct. This tells the
     // Makepad runtime that our DSL object corresponds to a Rust struct named `App`. Whenever an
@@ -165,7 +167,7 @@ impl MatchEvent for App {
     fn handle_actions(&mut self, cx: &mut Cx, actions:&Actions) {
         let mut new_todo:Option<String> = None;
         for action in actions {
-            if let TextInputAction::Return(value) = action.as_widget_action().cast() {
+            if let TextInputAction::Returned(value, _) = action.as_widget_action().cast() {
                 if !value.is_empty() {
                     new_todo = Some(value);
                     break
@@ -182,7 +184,7 @@ impl MatchEvent for App {
 
         if let Some(new_todo_value) = new_todo {
             let text_input = self.ui.text_input(id!(input));
-            text_input.set_text("");
+            text_input.set_text(cx, "");
 
             // This redraw is needed to have this element and the todo list updated upon pressing Enter
             text_input.redraw(cx); 
